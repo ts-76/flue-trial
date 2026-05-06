@@ -1,0 +1,27 @@
+{
+  "name": "flue-trial",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "flue dev --target cloudflare --env .env",
+    "dev:node": "flue dev --target node --env .env",
+    "build": "flue build --target cloudflare",
+    "build:node": "flue build --target node",
+    "deploy": "wrangler deploy --secrets-file .env",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@flue/sdk": "latest",
+    "agents": "latest",
+    "valibot": "latest"
+  },
+  "devDependencies": {
+    "@flue/cli": "latest",
+    "typescript": "latest",
+    "wrangler": "latest"
+  },
+  "overrides": {
+    "fast-xml-parser": "5.7.3"
+  }
+}
