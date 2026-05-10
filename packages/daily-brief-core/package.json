@@ -11,9 +11,9 @@
     "./research": "./src/research.ts"
   },
   "scripts": {
-    "test": "tsx --test tests/*.test.ts",
-    "typecheck": "tsc --noEmit -p tsconfig.json",
-    "build": "npm run typecheck"
+    "test": "bun test tests/*.test.ts",
+    "typecheck": "bun ../../node_modules/typescript/bin/tsc --noEmit -p tsconfig.json",
+    "build": "bun run typecheck"
   },
   "dependencies": {
     "@earendil-works/pi-ai": "latest",

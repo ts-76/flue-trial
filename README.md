@@ -22,7 +22,7 @@ Gmail and email organization are intentionally out of scope for the first implem
 ## Setup
 
 ```bash
-npm install
+bun install
 cp .env.example .env
 ```
 
@@ -52,21 +52,25 @@ Optional integrations:
 ## Local Commands
 
 ```bash
-npm run typecheck
-npm run test
+bun run typecheck
+bun run test
 ```
 
 Run the daily brief locally:
 
 ```bash
-npm run daily
+bun run daily
 ```
+
+If your `node` on `PATH` is managed by a broken shim, set `FLUE_NODE_BIN` to a
+working Node.js binary before running the local Flue Node target. Cloudflare
+builds do not need this.
 
 Run Flue dev:
 
 ```bash
-npm run dev:flue
-npm run dev:flue:node
+bun run dev:flue
+bun run dev:flue:node
 ```
 
 Test a webhook in dev:
@@ -82,14 +86,14 @@ curl http://localhost:3583/agents/trend-writer/test-1 \
 Deploy both Workers:
 
 ```bash
-npm run deploy:all
+bun run deploy:all
 ```
 
 Or deploy separately:
 
 ```bash
-npm run deploy:flue
-npm run deploy:scheduler
+bun run deploy:flue
+bun run deploy:scheduler
 ```
 
 ## Cloudflare Builds
@@ -99,15 +103,15 @@ Connect the same repository to two Workers.
 Flue Worker:
 
 - Root directory: `/apps/flue-worker`
-- Build command: `npm install && npm run build -w @flue-trial/flue-worker`
-- Deploy command: `npm run deploy -w @flue-trial/flue-worker`
+- Build command: `bun install && bun --filter @flue-trial/flue-worker build`
+- Deploy command: `bun --filter @flue-trial/flue-worker deploy`
 - Watch paths: `apps/flue-worker/**`, `packages/daily-brief-core/**`
 
 Scheduler Worker:
 
 - Root directory: `/apps/scheduler-worker`
-- Build command: `npm install && npm run build -w @flue-trial/scheduler-worker`
-- Deploy command: `npm run deploy -w @flue-trial/scheduler-worker`
+- Build command: `bun install && bun --filter @flue-trial/scheduler-worker build`
+- Deploy command: `bun --filter @flue-trial/scheduler-worker deploy`
 - Watch paths: `apps/scheduler-worker/**`, `packages/daily-brief-core/**`
 
 The scheduler Worker uses Cloudflare Cron and Workflows, then calls the Flue Worker at `/agents/daily-brief/<date>`.

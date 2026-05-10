@@ -1,16 +1,16 @@
 import type { FlueContext } from '@flue/sdk/client';
+import { configureProvider } from '@flue/sdk/app';
 import * as v from 'valibot';
 
 export const triggers = { webhook: true };
 
 export default async function ({ init, payload, env }: FlueContext) {
+  if (env.OPENAI_CODEX_API_KEY) {
+    configureProvider('openai-codex', { apiKey: env.OPENAI_CODEX_API_KEY });
+  }
+
   const agent = await init({
     model: 'openai-codex/gpt-5.2-codex',
-    providers: {
-      'openai-codex': {
-        apiKey: env.OPENAI_CODEX_API_KEY,
-      },
-    },
   });
   const session = await agent.session();
 
@@ -31,7 +31,7 @@ export default async function ({ init, payload, env }: FlueContext) {
 出力は、そのまま編集に回せる記事ドラフトにしてください。`,
     {
       role: 'trend-writer',
-      result: v.object({
+      schema: v.object({
         title: v.string(),
         summary: v.string(),
         trends: v.array(v.string()),

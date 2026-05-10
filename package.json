@@ -3,23 +3,24 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "packageManager": "bun@1.3.12",
   "workspaces": [
     "apps/*",
     "packages/*"
   ],
   "scripts": {
-    "dev:flue": "npm run dev -w @flue-trial/flue-worker",
-    "dev:flue:node": "npm run dev:node -w @flue-trial/flue-worker",
-    "build": "npm run build -ws",
-    "build:flue": "npm run build -w @flue-trial/flue-worker",
-    "build:flue:node": "npm run build:node -w @flue-trial/flue-worker",
-    "build:scheduler": "npm run build -w @flue-trial/scheduler-worker",
-    "deploy:flue": "npm run deploy -w @flue-trial/flue-worker",
-    "deploy:scheduler": "npm run deploy -w @flue-trial/scheduler-worker",
-    "deploy:all": "npm run deploy:flue && npm run deploy:scheduler",
-    "daily": "npm run daily -w @flue-trial/flue-worker",
-    "test": "npm run test -ws",
-    "typecheck": "tsc --noEmit"
+    "dev:flue": "bun --filter @flue-trial/flue-worker dev",
+    "dev:flue:node": "bun --filter @flue-trial/flue-worker dev:node",
+    "build": "bun --filter '*' build",
+    "build:flue": "bun --filter @flue-trial/flue-worker build",
+    "build:flue:node": "bun --filter @flue-trial/flue-worker build:node",
+    "build:scheduler": "bun --filter @flue-trial/scheduler-worker build",
+    "deploy:flue": "bun --filter @flue-trial/flue-worker deploy",
+    "deploy:scheduler": "bun --filter @flue-trial/scheduler-worker deploy",
+    "deploy:all": "bun run deploy:flue && bun run deploy:scheduler",
+    "daily": "bun --filter @flue-trial/flue-worker daily",
+    "test": "bun --filter '*' test",
+    "typecheck": "bun ./node_modules/typescript/bin/tsc --noEmit"
   },
   "dependencies": {
     "@flue/sdk": "latest",
@@ -28,6 +29,7 @@
     "valibot": "latest"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "latest",
     "@flue/cli": "latest",
     "@types/node": "latest",
     "tsx": "latest",

@@ -4,19 +4,21 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "flue dev --target cloudflare --env ../../.env",
-    "dev:node": "flue dev --target node --env ../../.env",
-    "build": "flue build --target cloudflare",
-    "build:node": "flue build --target node",
-    "deploy": "flue build --target cloudflare && wrangler deploy --secrets-file ../../.env",
-    "daily": "tsx scripts/run-daily.ts",
-    "typecheck": "tsc --noEmit -p tsconfig.json",
-    "test": "npm run typecheck"
+    "dev": "bun ../../node_modules/@flue/cli/dist/flue.js dev --target cloudflare --env ../../.env",
+    "dev:node": "bun ../../node_modules/@flue/cli/dist/flue.js dev --target node --env ../../.env",
+    "build": "bun ../../node_modules/@flue/cli/dist/flue.js build --target cloudflare",
+    "build:node": "bun ../../node_modules/@flue/cli/dist/flue.js build --target node",
+    "deploy": "bun ../../node_modules/@flue/cli/dist/flue.js build --target cloudflare && bun ../../node_modules/wrangler/bin/wrangler.js deploy --secrets-file ../../.env",
+    "daily": "bun scripts/run-daily.ts",
+    "typecheck": "bun ../../node_modules/typescript/bin/tsc --noEmit -p tsconfig.json",
+    "test": "bun run typecheck"
   },
   "dependencies": {
     "@flue/sdk": "latest",
-    "@flue-trial/daily-brief-core": "file:../../packages/daily-brief-core",
+    "@flue-trial/daily-brief-core": "workspace:*",
+    "@hono/node-server": "latest",
     "agents": "latest",
+    "just-bash": "latest",
     "valibot": "latest"
   },
   "devDependencies": {

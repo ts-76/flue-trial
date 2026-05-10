@@ -14,7 +14,7 @@
     }
   ],
   "vars": {
-    "FLUE_WORKER_URL": "https://flue-trial.<your-subdomain>.workers.dev",
+    "FLUE_WORKER_URL": "https://flue-trial.tsapp.workers.dev",
     "DAILY_BRIEF_PAYLOAD": "{\"repoTopics\":[\"astro\",\"agent frameworks\"],\"sourceUrls\":[\"https://developers.cloudflare.com/browser-run/\"],\"documentItems\":[],\"reportLanguage\":\"ja\"}"
   }
 }

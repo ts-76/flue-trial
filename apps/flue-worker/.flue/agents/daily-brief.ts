@@ -1,4 +1,5 @@
 import type { FlueContext } from '@flue/sdk/client';
+import { configureProvider } from '@flue/sdk/app';
 import {
   DailyBriefResultSchema,
   buildDailyBriefPrompt,
@@ -26,24 +27,22 @@ export default async function ({ init, payload, env }: FlueContext) {
   });
 
   const apiKey = await resolveOpenAICodexApiKey(env);
+  configureProvider('openai-codex', { apiKey });
   const agent = await init({
     model: 'openai-codex/gpt-5.4-mini',
-    providers: {
-      'openai-codex': { apiKey },
-    },
   });
   const session = await agent.session();
 
-  const result = await session.prompt(buildDailyBriefPrompt(normalizedPayload, researchSummary), {
+  const { data } = await session.prompt(buildDailyBriefPrompt(normalizedPayload, researchSummary), {
     role: 'daily-brief-researcher',
-    result: DailyBriefResultSchema,
+    schema: DailyBriefResultSchema,
   });
 
-  const savedReportUrl = await saveReportToGitHub(result, env);
-  if (!savedReportUrl) return result;
+  const savedReportUrl = await saveReportToGitHub(data, env);
+  if (!savedReportUrl) return data;
 
   return {
-    ...result,
+    ...data,
     savedReportUrl,
   };
 }
