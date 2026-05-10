@@ -1,0 +1,20 @@
+{
+  "name": "flue-trial-scheduler",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-04-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "triggers": {
+    "crons": ["17 22 * * *"]
+  },
+  "workflows": [
+    {
+      "name": "daily-brief-workflow",
+      "binding": "DAILY_BRIEF_WORKFLOW",
+      "class_name": "DailyBriefWorkflow"
+    }
+  ],
+  "vars": {
+    "FLUE_WORKER_URL": "https://flue-trial.<your-subdomain>.workers.dev",
+    "DAILY_BRIEF_PAYLOAD": "{\"repoTopics\":[\"astro\",\"agent frameworks\"],\"sourceUrls\":[\"https://developers.cloudflare.com/browser-run/\"],\"documentItems\":[],\"reportLanguage\":\"ja\"}"
+  }
+}

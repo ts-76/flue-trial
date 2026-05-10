@@ -1,0 +1,29 @@
+{
+  "name": "@flue-trial/flue-worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "flue dev --target cloudflare --env ../../.env",
+    "dev:node": "flue dev --target node --env ../../.env",
+    "build": "flue build --target cloudflare",
+    "build:node": "flue build --target node",
+    "deploy": "flue build --target cloudflare && wrangler deploy --secrets-file ../../.env",
+    "daily": "tsx scripts/run-daily.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "npm run typecheck"
+  },
+  "dependencies": {
+    "@flue/sdk": "latest",
+    "@flue-trial/daily-brief-core": "file:../../packages/daily-brief-core",
+    "agents": "latest",
+    "valibot": "latest"
+  },
+  "devDependencies": {
+    "@flue/cli": "latest",
+    "@types/node": "latest",
+    "tsx": "latest",
+    "typescript": "latest",
+    "wrangler": "latest"
+  }
+}

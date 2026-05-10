@@ -1,0 +1,14 @@
+{
+  "date": "2026-05-10",
+  "repoTopics": ["astro", "agent frameworks"],
+  "webTopics": ["Cloudflare Browser Run"],
+  "sourceUrls": ["https://developers.cloudflare.com/browser-run/"],
+  "documentItems": [
+    {
+      "title": "Q2 roadmap",
+      "location": "Drive/Product/Q2 roadmap",
+      "notes": "Review for agent workflow follow-up items."
+    }
+  ],
+  "reportLanguage": "ja"
+}

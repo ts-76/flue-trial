@@ -1,0 +1,27 @@
+{
+  "name": "@flue-trial/daily-brief-core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./codex-auth": "./src/codex-auth.ts",
+    "./daily-brief": "./src/daily-brief.ts",
+    "./report-store": "./src/report-store.ts",
+    "./research": "./src/research.ts"
+  },
+  "scripts": {
+    "test": "tsx --test tests/*.test.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "build": "npm run typecheck"
+  },
+  "dependencies": {
+    "@earendil-works/pi-ai": "latest",
+    "valibot": "latest"
+  },
+  "devDependencies": {
+    "@types/node": "latest",
+    "tsx": "latest",
+    "typescript": "latest"
+  }
+}

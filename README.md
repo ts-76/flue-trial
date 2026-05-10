@@ -1,45 +1,75 @@
 # flue-trial
 
-A Flue starter project for a trend research and article writing agent.
+A monorepo for Codex-subscription-backed Flue agents and Cloudflare scheduled workflows.
 
-## Agent
+## Layout
 
-- `trend-writer`: researches a topic, summarizes important trends, and drafts an article.
-- Endpoint: `/agents/trend-writer/:sessionId`
-- Model: `openai-codex/gpt-5.2-codex`
-- Target: Cloudflare Workers
+```text
+apps/
+  flue-worker/        Flue agents and Cloudflare Worker build output
+  scheduler-worker/   Cloudflare Cron + Workflows launcher
+packages/
+  daily-brief-core/   Shared payload schema, research, auth, and report storage code
+```
+
+Agents:
+
+- `daily-brief`: webhook agent for repository trends, Browser Run-backed source URLs, and document notes.
+- `trend-writer`: webhook agent that researches a topic and drafts an article.
+
+Gmail and email organization are intentionally out of scope for the first implementation. Add them later as a separate task after Google Cloud OAuth/scopes are decided.
 
 ## Setup
 
 ```bash
 npm install
+cp .env.example .env
 ```
 
-This project is intended to use the OpenAI Codex model through the Pi-backed Flue subscription path. Put the OAuth access token from Mastra Code in `.env`:
+Minimum Codex auth:
+
+```env
+OPENAI_CODEX_API_KEY="paste-current-openai-codex-oauth-access-token"
+```
+
+For local Node runs with pi-ai refresh, you can use an auth file instead:
+
+```env
+OPENAI_CODEX_AUTH_FILE="./auth.json"
+```
+
+The auth resolver also works when the Flue app runs from `apps/flue-worker`; it falls back to the monorepo root for relative auth file paths.
+
+Optional integrations:
+
+- `GITHUB_TOKEN`: improves GitHub repository research.
+- `GITHUB_REPORT_REPO`: writes `reports/YYYY-MM-DD.md` and `data/YYYY-MM-DD.json` to a private repository.
+- `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_BROWSER_RUN_API_TOKEN`: enable Browser Run Quick Actions for `sourceUrls`.
+- `FLUE_WORKER_URL`: deployed Flue Worker URL used by the scheduler Worker.
+- `FLUE_INTERNAL_TOKEN`: optional bearer token sent from scheduler to Flue Worker.
+- `DAILY_BRIEF_PAYLOAD`: JSON defaults for scheduled runs.
+
+## Local Commands
 
 ```bash
-cat > .env <<'EOF'
-OPENAI_CODEX_API_KEY="paste-your-openai-codex-oauth-access-token"
-EOF
+npm run typecheck
+npm run test
 ```
 
-Do not commit `.env`. The agent passes this value to Flue as the `openai-codex` provider `apiKey`.
-
-## Local dev
+Run the daily brief locally:
 
 ```bash
-npm run dev
+npm run daily
 ```
 
-If the ChatGPT/Codex subscription backend returns an OpenAI Cloudflare block page
-from the Cloudflare Workers dev runtime, run the Node target for local model
-verification:
+Run Flue dev:
 
 ```bash
-npm run dev:node
+npm run dev:flue
+npm run dev:flue:node
 ```
 
-Test the webhook:
+Test a webhook in dev:
 
 ```bash
 curl http://localhost:3583/agents/trend-writer/test-1 \
@@ -49,7 +79,35 @@ curl http://localhost:3583/agents/trend-writer/test-1 \
 
 ## Deploy
 
+Deploy both Workers:
+
 ```bash
-npm run build
-npm run deploy
+npm run deploy:all
 ```
+
+Or deploy separately:
+
+```bash
+npm run deploy:flue
+npm run deploy:scheduler
+```
+
+## Cloudflare Builds
+
+Connect the same repository to two Workers.
+
+Flue Worker:
+
+- Root directory: `/apps/flue-worker`
+- Build command: `npm install && npm run build -w @flue-trial/flue-worker`
+- Deploy command: `npm run deploy -w @flue-trial/flue-worker`
+- Watch paths: `apps/flue-worker/**`, `packages/daily-brief-core/**`
+
+Scheduler Worker:
+
+- Root directory: `/apps/scheduler-worker`
+- Build command: `npm install && npm run build -w @flue-trial/scheduler-worker`
+- Deploy command: `npm run deploy -w @flue-trial/scheduler-worker`
+- Watch paths: `apps/scheduler-worker/**`, `packages/daily-brief-core/**`
+
+The scheduler Worker uses Cloudflare Cron and Workflows, then calls the Flue Worker at `/agents/daily-brief/<date>`.

@@ -3,3 +3,6 @@ dist
 .env
 .dev.vars
 .wrangler
+auth.json
+apps/**/dist
+apps/**/.wrangler
