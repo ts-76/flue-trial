@@ -1,25 +1,24 @@
 {
-  "name": "flue-trial",
+  "name": "flue-trial-monorepo",
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "scripts": {
-    "dev": "flue dev --target cloudflare --env .env",
-    "dev:node": "flue dev --target node --env .env",
-    "build": "flue build --target cloudflare",
-    "build:node": "flue build --target node",
-    "deploy": "wrangler deploy --secrets-file .env",
-    "typecheck": "tsc --noEmit"
-  },
-  "dependencies": {
-    "@flue/sdk": "latest",
-    "agents": "latest",
-    "valibot": "latest"
+    "dev:flue": "npm run dev --workspace @flue-trial/flue-agent",
+    "dev:flue:node": "npm run dev:node --workspace @flue-trial/flue-agent",
+    "build:flue": "npm run build --workspace @flue-trial/flue-agent",
+    "deploy:flue": "npm run deploy --workspace @flue-trial/flue-agent",
+    "dev:bridge": "npm run dev --workspace @flue-trial/bridge",
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present"
   },
   "devDependencies": {
-    "@flue/cli": "latest",
     "typescript": "latest",
-    "wrangler": "latest"
+    "vitest": "latest"
   },
   "overrides": {
     "fast-xml-parser": "5.7.3"

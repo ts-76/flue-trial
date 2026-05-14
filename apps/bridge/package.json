@@ -1,0 +1,21 @@
+{
+  "name": "@flue-trial/bridge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --import tsx src/server.ts",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@flue-trial/shared": "0.1.0",
+    "@hono/node-server": "latest",
+    "hono": "latest",
+    "ws": "latest"
+  },
+  "devDependencies": {
+    "@types/ws": "latest",
+    "tsx": "latest"
+  }
+}
